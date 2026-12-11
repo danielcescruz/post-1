@@ -1,0 +1,116 @@
+! Startup-config last modified at Thu Dec 10 22:57:09 2026 by admin
+! device: leaf2 (cEOSLab, EOS-4.37.0F-51574443.4370F.1 (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$ZIzA7tFaSJiA6bDo$NPDFMAwMTVRsfjKfAgYFBIwSK1hCd8t6ErC3wyZuWsaGHQSK8L3jKTOZ9mBGga/tIxexrHLJhUL6bpIVX92bf.
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+service routing protocols model multi-agent
+!
+hostname leaf2
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 100
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ip address 10.0.1.3/31
+!
+interface Ethernet2
+   no switchport
+   ip address 10.0.2.3/31
+!
+interface Ethernet7
+   switchport mode trunk
+!
+interface Ethernet8
+!
+interface Loopback0
+   ip address 172.16.0.2/32
+!
+interface Management0
+   vrf MGMT
+   ip address 172.20.20.14/24
+   ipv6 address 3fff:172:20:20::4/64
+!
+interface Vxlan1
+   vxlan source-interface Loopback0
+   vxlan udp-port 4789
+   vxlan vlan 100 vni 10100
+!
+ip routing
+no ip routing vrf MGMT
+!
+ip prefix-list LOOPBACK
+   seq 10 permit 172.16.0.2/32 ge 32
+!
+ip prefix-list P2P
+   seq 20 permit 10.0.0.0/16 ge 24
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+route-map CONNECTED permit 10
+   match ip address prefix-list LOOPBACK
+!
+route-map CONNECTED permit 20
+   match ip address prefix-list P2P
+!
+router bgp 65002
+   router-id 172.16.0.2
+   no bgp default ipv4-unicast
+   maximum-paths 4 ecmp 4
+   neighbor SpineOverlay peer group
+   neighbor SpineOverlay remote-as 65000
+   neighbor SpineOverlay update-source Loopback0
+   neighbor SpineOverlay ebgp-multihop 3
+   neighbor SpineOverlay send-community extended
+   neighbor SpineOverlay maximum-routes 0
+   neighbor eBGP-Spines peer group
+   neighbor eBGP-Spines remote-as 65000
+   neighbor eBGP-Spines bfd
+   neighbor eBGP-Spines bfd interval 1000 min-rx 1000 multiplier 3
+   neighbor eBGP-Spines send-community
+   neighbor eBGP-Spines maximum-routes 12000
+   neighbor 10.0.1.2 peer group eBGP-Spines
+   neighbor 10.0.2.2 peer group eBGP-Spines
+   neighbor 172.16.0.11 peer group SpineOverlay
+   neighbor 172.16.0.12 peer group SpineOverlay
+   redistribute connected route-map CONNECTED
+   !
+   vlan 100
+      rd 172.16.0.2:100
+      route-target both 100:100
+      redistribute learned
+   !
+   address-family evpn
+      neighbor SpineOverlay activate
+   !
+   address-family ipv4
+      neighbor eBGP-Spines activate
+!
+end

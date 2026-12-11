@@ -1,0 +1,107 @@
+! Startup-config last modified at Thu Dec 10 22:57:09 2026 by admin
+! device: spine2 (cEOSLab, EOS-4.37.0F-51574443.4370F.1 (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$DKWoHYb2GPeox3Zr$VEzCMBusFvre1nUi9gkKYgGdRAAOiZQMmUuLM3FwgK7rlb/j6zdugcrK4eAy9y3u74rcezRtyirNKU4dYyVbA0
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+service routing protocols model multi-agent
+!
+hostname spine2
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+   ip address 10.0.2.0/31
+!
+interface Ethernet2
+   no switchport
+   ip address 10.0.2.2/31
+!
+interface Ethernet3
+   no switchport
+   ip address 10.0.2.4/31
+!
+interface Ethernet4
+   no switchport
+   ip address 10.0.2.6/31
+!
+interface Loopback0
+   ip address 172.16.0.12/32
+!
+interface Management0
+   vrf MGMT
+   ip address 172.20.20.12/24
+   ipv6 address 3fff:172:20:20::6/64
+!
+ip routing
+no ip routing vrf MGMT
+!
+ip prefix-list LOOPBACK
+   seq 10 permit 172.16.0.12/32 ge 32
+!
+ip prefix-list P2P
+   seq 20 permit 10.0.0.0/16 ge 24
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+route-map CONNECTED permit 10
+   match ip address prefix-list LOOPBACK
+!
+route-map CONNECTED permit 20
+   match ip address prefix-list P2P
+!
+peer-filter AS-leafs
+   10 match as-range 65000-65100 result accept
+!
+router bgp 65000
+   router-id 172.16.0.12
+   no bgp default ipv4-unicast
+   maximum-paths 4 ecmp 4
+   bgp listen range 172.16.0.0/26 peer-group LeafOverlay peer-filter AS-leafs
+   bgp listen range 10.0.0.0/16 peer-group eBGP-LEAFS peer-filter AS-leafs
+   neighbor LeafOverlay peer group
+   neighbor LeafOverlay next-hop-unchanged
+   neighbor LeafOverlay update-source Loopback0
+   neighbor LeafOverlay ebgp-multihop 3
+   neighbor LeafOverlay send-community extended
+   neighbor LeafOverlay maximum-routes 0
+   neighbor eBGP-LEAFS peer group
+   neighbor eBGP-LEAFS bfd
+   neighbor eBGP-LEAFS bfd interval 1000 min-rx 1000 multiplier 3
+   neighbor eBGP-LEAFS send-community
+   neighbor eBGP-LEAFS maximum-routes 12000
+   redistribute connected route-map CONNECTED
+   !
+   address-family evpn
+      neighbor LeafOverlay activate
+   !
+   address-family ipv4
+      neighbor eBGP-LEAFS activate
+!
+end

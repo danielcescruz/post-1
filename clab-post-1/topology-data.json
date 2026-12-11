@@ -1,0 +1,446 @@
+{
+  "name": "post-1",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-1d9eea8722c5",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": ["ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGi9wRLUAi5+7WKF0B2nDP005QrGUteWCH/NdL4Y9x7Y4s+DzSMBMW0SDXMPsD0TXycVaKhTP6iVd1qLsYgkMoY=","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCuOgneZlapBPQkqrSuwi4DoYSGJnypTe5IkQm5Djxx9XbzaP0/A4Eca0mQY0bAmjtbOgGq7BidZnhOjH7AdFKo5HVJfQ+tKuAUkNb0lR7Wc5zTjZbdKnYHnggLeAZY2R+Wqnc4656PQmGCLtvVAZNuakoF2WpyBVrUYMZSdaleVkU9VyjhJPNIJL6DrrtljHcEwSmkfDP3VyRbZp2LWxtbfCfuccSYiGq5HqbLy+C594ClG3kZN01YMYEhjQSmgCmZOT6o1MQxr0w8Gc1XBlmHDzA/AmDrlGCAK+OmLYb0ZZJuHxy4ml8/Po33yYKqlpNJEH0UrQKCBBYdi/Q/GNDU/xKVb4S3gZCOfw6RpFu5/ehOGKXJuQkk7+UBf5DICWqLhm22swLA/EFaDe+/PTARddNR73ro740KyCKgJ1NgStSlOLeuMAcD4FygcnvUGkvuKHP4yji3Z+nZpqrUrBTVJdlgVmpj9GUpg4ya5glwXFfKJJhtnCsS3OH9xKIGaDZP14pdDeVhNh9wpR8W08sQYKf6yaIM4WYyOiUYTP6rPX2mjnETiqQzDXkEZDVJMKDL1+8ARiqHv/fK8JLlrYCgkzIgGZh07DVX/x8udtEv9YuarODSqTNLju8Ap/axxCubaCaxNh/ZGhIX6UqvzKuY8XVFBstFVdqCeaiNHB1ZkQ=="],
+  "nodes": {
+    "hosts": {
+      "index": "0",
+      "shortname": "hosts",
+      "longname": "clab-post-1-hosts",
+      "fqdn": "hosts.post-1.io",
+      "group": "",
+      "labdir": "/home/clab/projects/post-1/clab-post-1/hosts",
+      "kind": "arista_ceos",
+      "image": "ceos:4.37.0F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.20",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::8",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:c0:7f:e2",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "cf6c64f",
+        "clab-mgmt-net-bridge": "br-1d9eea8722c5",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/clab/projects/post-1/clab-post-1/hosts",
+        "clab-node-longname": "clab-post-1-hosts",
+        "clab-node-name": "hosts",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/home/clab/projects/post-1/post-1.yaml",
+        "containerlab": "post-1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "leaf1": {
+      "index": "1",
+      "shortname": "leaf1",
+      "longname": "clab-post-1-leaf1",
+      "fqdn": "leaf1.post-1.io",
+      "group": "",
+      "labdir": "/home/clab/projects/post-1/clab-post-1/leaf1",
+      "kind": "arista_ceos",
+      "image": "ceos:4.37.0F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.13",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:32:4d:82",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "cf6c64f",
+        "clab-mgmt-net-bridge": "br-1d9eea8722c5",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/clab/projects/post-1/clab-post-1/leaf1",
+        "clab-node-longname": "clab-post-1-leaf1",
+        "clab-node-name": "leaf1",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/home/clab/projects/post-1/post-1.yaml",
+        "containerlab": "post-1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "leaf2": {
+      "index": "2",
+      "shortname": "leaf2",
+      "longname": "clab-post-1-leaf2",
+      "fqdn": "leaf2.post-1.io",
+      "group": "",
+      "labdir": "/home/clab/projects/post-1/clab-post-1/leaf2",
+      "kind": "arista_ceos",
+      "image": "ceos:4.37.0F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.14",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:c2:c1:b1",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "cf6c64f",
+        "clab-mgmt-net-bridge": "br-1d9eea8722c5",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/clab/projects/post-1/clab-post-1/leaf2",
+        "clab-node-longname": "clab-post-1-leaf2",
+        "clab-node-name": "leaf2",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/home/clab/projects/post-1/post-1.yaml",
+        "containerlab": "post-1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "leaf3": {
+      "index": "3",
+      "shortname": "leaf3",
+      "longname": "clab-post-1-leaf3",
+      "fqdn": "leaf3.post-1.io",
+      "group": "",
+      "labdir": "/home/clab/projects/post-1/clab-post-1/leaf3",
+      "kind": "juniper_cjunosevolved",
+      "image": "cjunosevolved:26.2R1.7-EVO",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.15",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "cf6c64f",
+        "clab-mgmt-net-bridge": "br-1d9eea8722c5",
+        "clab-node-group": "",
+        "clab-node-kind": "juniper_cjunosevolved",
+        "clab-node-lab-dir": "/home/clab/projects/post-1/clab-post-1/leaf3",
+        "clab-node-longname": "clab-post-1-leaf3",
+        "clab-node-name": "leaf3",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/home/clab/projects/post-1/post-1.yaml",
+        "containerlab": "post-1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "leaf4": {
+      "index": "4",
+      "shortname": "leaf4",
+      "longname": "clab-post-1-leaf4",
+      "fqdn": "leaf4.post-1.io",
+      "group": "",
+      "labdir": "/home/clab/projects/post-1/clab-post-1/leaf4",
+      "kind": "juniper_cjunosevolved",
+      "image": "cjunosevolved:26.2R1.7-EVO",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.16",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "cf6c64f",
+        "clab-mgmt-net-bridge": "br-1d9eea8722c5",
+        "clab-node-group": "",
+        "clab-node-kind": "juniper_cjunosevolved",
+        "clab-node-lab-dir": "/home/clab/projects/post-1/clab-post-1/leaf4",
+        "clab-node-longname": "clab-post-1-leaf4",
+        "clab-node-name": "leaf4",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/home/clab/projects/post-1/post-1.yaml",
+        "containerlab": "post-1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "spine1": {
+      "index": "5",
+      "shortname": "spine1",
+      "longname": "clab-post-1-spine1",
+      "fqdn": "spine1.post-1.io",
+      "group": "",
+      "labdir": "/home/clab/projects/post-1/clab-post-1/spine1",
+      "kind": "arista_ceos",
+      "image": "ceos:4.37.0F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:e4:01:e6",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "cf6c64f",
+        "clab-mgmt-net-bridge": "br-1d9eea8722c5",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/clab/projects/post-1/clab-post-1/spine1",
+        "clab-node-longname": "clab-post-1-spine1",
+        "clab-node-name": "spine1",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/home/clab/projects/post-1/post-1.yaml",
+        "containerlab": "post-1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "spine2": {
+      "index": "6",
+      "shortname": "spine2",
+      "longname": "clab-post-1-spine2",
+      "fqdn": "spine2.post-1.io",
+      "group": "",
+      "labdir": "/home/clab/projects/post-1/clab-post-1/spine2",
+      "kind": "arista_ceos",
+      "image": "ceos:4.37.0F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:04:53:9f",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "cf6c64f",
+        "clab-mgmt-net-bridge": "br-1d9eea8722c5",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/clab/projects/post-1/clab-post-1/spine2",
+        "clab-node-longname": "clab-post-1-spine2",
+        "clab-node-name": "spine2",
+        "clab-node-type": "",
+        "clab-owner": "clab",
+        "clab-topo-file": "/home/clab/projects/post-1/post-1.yaml",
+        "containerlab": "post-1"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:a2:2d:d3",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:1c:de:ee",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:5f:be:aa",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:a1:4f:f1",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:eb:e2:53",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf3",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:bb:52:5b",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine1",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:48:dd:bd",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf4",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:2f:e4:c0",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:d2:b8:ff",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:5a:27:b7",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:b8:72:ac",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:b4:be:24",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine2",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:e5:df:31",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf3",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:4a:fc:cd",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "spine2",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:1e:da:dc",
+          "peer": "z"
+        },
+        "z": {
+          "node": "leaf4",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:7a:b9:08",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "leaf1",
+          "interface": "eth7",
+          "mac": "aa:c1:ab:92:70:16",
+          "peer": "z"
+        },
+        "z": {
+          "node": "hosts",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:73:01:3f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "leaf2",
+          "interface": "eth7",
+          "mac": "aa:c1:ab:6b:e7:34",
+          "peer": "z"
+        },
+        "z": {
+          "node": "hosts",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:84:5d:80",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "leaf3",
+          "interface": "eth11",
+          "mac": "aa:c1:ab:e8:87:2e",
+          "peer": "z"
+        },
+        "z": {
+          "node": "hosts",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:c8:6e:0c",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "leaf4",
+          "interface": "eth11",
+          "mac": "aa:c1:ab:bc:2c:b5",
+          "peer": "z"
+        },
+        "z": {
+          "node": "hosts",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:35:24:08",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

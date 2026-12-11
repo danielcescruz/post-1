@@ -1,0 +1,96 @@
+! Startup-config last modified at Thu Dec 10 22:57:06 2026 by admin
+! device: hosts (cEOSLab, EOS-4.37.0F-51574443.4370F.1 (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$QxzGHrv4osQJVaC3$GirE9umgvE2qeKSUwcXUyZrRtb2ChVM0cE9WkiDvNmMuJJ07ZMVKfqVa2yPoEPoEVaXHh.HWDY/oU5pvmcz/..
+!
+management api http-commands
+   no shutdown
+   !
+   vrf MGMT
+      no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+service routing protocols model multi-agent
+!
+hostname hosts
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vrf instance MGMT
+!
+vrf instance S1-V100
+!
+vrf instance S2-V100
+!
+vrf instance S3-V100
+!
+vrf instance S4-V100
+!
+management api gnmi
+   transport grpc default
+      vrf MGMT
+!
+management api netconf
+   transport ssh default
+      vrf MGMT
+!
+interface Ethernet1
+   no switchport
+!
+interface Ethernet1.100
+   encapsulation dot1q vlan 100
+   mac-address router 000c.0001.0100
+   vrf S1-V100
+   ip address 192.168.100.1/24
+!
+interface Ethernet2
+   no switchport
+!
+interface Ethernet2.100
+   encapsulation dot1q vlan 100
+   mac-address router 000c.0002.0100
+   vrf S2-V100
+   ip address 192.168.100.2/24
+!
+interface Ethernet3
+   no switchport
+!
+interface Ethernet3.100
+   encapsulation dot1q vlan 100
+   mac-address router 000c.0003.0100
+   vrf S3-V100
+   ip address 192.168.100.3/24
+!
+interface Ethernet4
+   no switchport
+!
+interface Ethernet4.100
+   encapsulation dot1q vlan 100
+   mac-address router 000c.0004.0100
+   vrf S4-V100
+   ip address 192.168.100.4/24
+!
+interface Management0
+   vrf MGMT
+   ip address 172.20.20.20/24
+   ipv6 address 3fff:172:20:20::8/64
+!
+ip routing
+no ip routing vrf MGMT
+ip routing vrf S1-V100
+ip routing vrf S2-V100
+ip routing vrf S3-V100
+ip routing vrf S4-V100
+!
+ip route vrf MGMT 0.0.0.0/0 172.20.20.1
+!
+ipv6 route vrf MGMT ::/0 3fff:172:20:20::1
+!
+end

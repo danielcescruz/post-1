@@ -1,0 +1,55 @@
+name: post-1
+topology:
+  kinds:
+    juniper_cjunosevolved:
+      image: cjunosevolved:26.2R1.7-EVO
+    arista_ceos:
+      image: ceos:4.37.0F
+      env:
+        CLAB_MGMT_VRF: MGMT
+  nodes:
+    spine1:
+      kind: arista_ceos
+      mgmt-ipv4: 172.20.20.11
+    spine2:
+      kind: arista_ceos
+      mgmt-ipv4: 172.20.20.12
+    leaf1:
+      kind: arista_ceos
+      mgmt-ipv4: 172.20.20.13
+    leaf2:
+      kind: arista_ceos
+      mgmt-ipv4: 172.20.20.14
+    leaf3:
+      kind: juniper_cjunosevolved
+      mgmt-ipv4: 172.20.20.15
+      env:
+        CPTX_COSIM: "BT"
+        CPTX_AUTO_CONFIG: 1
+    leaf4:
+      kind: juniper_cjunosevolved
+      mgmt-ipv4: 172.20.20.16
+      env:
+        CPTX_COSIM: "BT"
+        CPTX_AUTO_CONFIG: 1
+    hosts:
+      kind: arista_ceos
+      mgmt-ipv4: 172.20.20.20
+    
+  links:
+    #Spine1
+    - endpoints: ["spine1:eth1", "leaf1:eth1"]
+    - endpoints: ["spine1:eth2", "leaf2:eth1"]
+    - endpoints: ["spine1:eth3", "leaf3:eth4"]
+    - endpoints: ["spine1:eth4", "leaf4:eth4"]
+    #Spine2
+    - endpoints: ["spine2:eth1", "leaf1:eth2"]
+    - endpoints: ["spine2:eth2", "leaf2:eth2"]
+    - endpoints: ["spine2:eth3", "leaf3:eth5"]
+    - endpoints: ["spine2:eth4", "leaf4:eth5"]
+    #Hosts
+    - endpoints: ["leaf1:eth7", "hosts:eth1"]
+    - endpoints: ["leaf2:eth7", "hosts:eth2"]
+    - endpoints: ["leaf3:eth11", "hosts:eth3"]
+    - endpoints: ["leaf4:eth11", "hosts:eth4"]
+   

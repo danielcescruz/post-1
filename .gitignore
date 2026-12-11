@@ -1,0 +1,5 @@
+# Containerlab TLS certificates
+.tls/
+
+# Ignore any directory named ssl
+**/ssl/
