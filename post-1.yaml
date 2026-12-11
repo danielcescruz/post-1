@@ -22,13 +22,13 @@ topology:
       mgmt-ipv4: 172.20.20.14
     leaf3:
       kind: juniper_cjunosevolved
-      startup-config: leaf3/config/startup-config.cfg
+      startup-config: clab-post-1/leaf3/config/startup-config.cfg
       mgmt-ipv4: 172.20.20.15
       env:
         CPTX_COSIM: "BT"
     leaf4:
       kind: juniper_cjunosevolved
-      startup-config: leaf4/config/startup-config.cfg
+      startup-config: clab-post-1/leaf4/config/startup-config.cfg
       mgmt-ipv4: 172.20.20.16
       env:
         CPTX_COSIM: "BT"
